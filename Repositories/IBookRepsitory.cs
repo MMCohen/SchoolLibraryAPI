@@ -4,6 +4,10 @@ namespace SchoolLibraryAPI.Repositories
 {
     public interface IBookRepsitory
     {
-        IEnumerable<Books> GetAll();
+        Task<IEnumerable<Books>> GetAll();
+        Task<Books?> GetById(int id);
+        Task<Books> Create(Books book);
+
+
     }
 }

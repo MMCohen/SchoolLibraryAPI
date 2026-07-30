@@ -4,6 +4,7 @@ namespace SchoolLibraryAPI.Repositories;
 
 public class BookRepository : IBookRepsitory
 {
+    int _nextId = 11;
 
     List<Books> _BookRepository = new List<Books>
     {
@@ -20,8 +21,34 @@ public class BookRepository : IBookRepsitory
 
     };
 
-    public IEnumerable<Books> GetAll()
+    public async Task<IEnumerable<Books>> GetAll()
     {
+        await Task.Delay(10);
         return _BookRepository;
     }
+
+    public async Task<Books?> GetById(int id)
+    {
+        await Task.Delay(10);
+        var book = _BookRepository.FirstOrDefault(b => b.Id == id);
+
+        if (book == null)
+        {
+            return null;
+        }
+
+        return book;
+    }
+
+    public async Task<Books> Create(Books book)
+    {
+        await Task.Delay(10);
+        book.Id = _nextId++;
+        _BookRepository.Add(book);
+
+        return book;
+    }
+
+
+
 }
